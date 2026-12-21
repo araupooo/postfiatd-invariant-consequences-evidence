@@ -1,0 +1,671 @@
+$ cp -r <staged pack> <clean copy> && cd <clean copy>/evidence/2026-12-22-invariant-consequences
+$ python3 harness/model.py
+{
+  "cases": [
+    {
+      "case": "ter_ranges",
+      "expected": {
+        "tec": [
+          100,
+          255
+        ],
+        "tef": [
+          -199,
+          -100
+        ],
+        "tel": [
+          -399,
+          -300
+        ],
+        "tem": [
+          -299,
+          -200
+        ],
+        "ter": [
+          -99,
+          -1
+        ],
+        "tes": [
+          0,
+          0
+        ]
+      },
+      "got": {
+        "tec": [
+          100,
+          255
+        ],
+        "tef": [
+          -199,
+          -100
+        ],
+        "tel": [
+          -399,
+          -300
+        ],
+        "tem": [
+          -299,
+          -200
+        ],
+        "ter": [
+          -99,
+          -1
+        ],
+        "tes": [
+          0,
+          0
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": "ter_counts_total",
+      "expected": [
+        17,
+        50,
+        22,
+        14,
+        1,
+        84,
+        188
+      ],
+      "got": [
+        17,
+        50,
+        22,
+        14,
+        1,
+        84,
+        188
+      ],
+      "pass": true
+    },
+    {
+      "case": "ter_class_boundaries",
+      "expected": [
+        "tel",
+        "tem",
+        "tef",
+        "ter",
+        "tes",
+        "gap",
+        "tec",
+        "tec"
+      ],
+      "got": [
+        "tel",
+        "tem",
+        "tef",
+        "ter",
+        "tes",
+        "gap",
+        "tec",
+        "tec"
+      ],
+      "pass": true
+    },
+    {
+      "case": "ter_specific_codes",
+      "expected": [
+        -295,
+        -182,
+        -97,
+        -394,
+        147,
+        141
+      ],
+      "got": [
+        -295,
+        -182,
+        -97,
+        -394,
+        147,
+        141
+      ],
+      "pass": true
+    },
+    {
+      "case": "nottec_excludes_tec",
+      "expected": [
+        true,
+        false
+      ],
+      "got": [
+        true,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "case": "invariant_tuple_count",
+      "expected": [
+        24,
+        "TransactionFeeCheck",
+        "ValidVault"
+      ],
+      "got": [
+        24,
+        "TransactionFeeCheck",
+        "ValidVault"
+      ],
+      "pass": true
+    },
+    {
+      "case": "fee_check_equal_and_less",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "got": [
+        true,
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "case": "fee_check_negatives",
+      "expected": [
+        false,
+        false,
+        false
+      ],
+      "got": [
+        false,
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "case": "fee_check_just_below_initial",
+      "expected": true,
+      "got": true,
+      "pass": true
+    },
+    {
+      "case": "xrp_not_created_fee_only",
+      "expected": [
+        true,
+        -10
+      ],
+      "got": [
+        true,
+        -10
+      ],
+      "pass": true
+    },
+    {
+      "case": "xrp_created_rejected",
+      "expected": false,
+      "got": false,
+      "pass": true
+    },
+    {
+      "case": "xrp_destroyed_beyond_fee_rejected",
+      "expected": false,
+      "got": false,
+      "pass": true
+    },
+    {
+      "case": "xrp_paychan_amount_minus_balance",
+      "expected": true,
+      "got": true,
+      "pass": true
+    },
+    {
+      "case": "xrp_paychan_delete_after_ignored",
+      "expected": true,
+      "got": true,
+      "pass": true
+    },
+    {
+      "case": "xrp_escrow_delete_after_ignored",
+      "expected": true,
+      "got": true,
+      "pass": true
+    },
+    {
+      "case": "xrp_escrow_nonxrp_ignored",
+      "expected": true,
+      "got": true,
+      "pass": true
+    },
+    {
+      "case": "xrp_net_wide_accumulator",
+      "expected": [
+        true,
+        false
+      ],
+      "got": [
+        true,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "case": "balance_bounds",
+      "expected": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "got": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "case": "reserve_arithmetic",
+      "expected": [
+        10000000,
+        12000000,
+        16000000
+      ],
+      "got": [
+        10000000,
+        12000000,
+        16000000
+      ],
+      "pass": true
+    },
+    {
+      "case": "reserve_gate_equality_and_below",
+      "expected": [
+        "tesSUCCESS",
+        "tecINSUFFICIENT_RESERVE"
+      ],
+      "got": [
+        "tesSUCCESS",
+        "tecINSUFFICIENT_RESERVE"
+      ],
+      "pass": true
+    },
+    {
+      "case": "preflight_fee_negatives",
+      "expected": [
+        "tesSUCCESS",
+        "temBAD_FEE",
+        "temBAD_FEE",
+        "temBAD_FEE"
+      ],
+      "got": [
+        "tesSUCCESS",
+        "temBAD_FEE",
+        "temBAD_FEE",
+        "temBAD_FEE"
+      ],
+      "pass": true
+    },
+    {
+      "case": "check_fee_open_insufficient_tel",
+      "expected": "telINSUF_FEE_P",
+      "got": "telINSUF_FEE_P",
+      "pass": true
+    },
+    {
+      "case": "check_fee_closed_skips_due",
+      "expected": "tesSUCCESS",
+      "got": "tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "check_fee_batch_zero_rule",
+      "expected": [
+        "tesSUCCESS",
+        "temBAD_FEE"
+      ],
+      "got": [
+        "tesSUCCESS",
+        "temBAD_FEE"
+      ],
+      "pass": true
+    },
+    {
+      "case": "check_fee_zero_before_account_read",
+      "expected": "tesSUCCESS",
+      "got": "tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "check_fee_no_account_ter",
+      "expected": "terNO_ACCOUNT",
+      "got": "terNO_ACCOUNT",
+      "pass": true
+    },
+    {
+      "case": "check_fee_balance_below_fee_open_ter",
+      "expected": "terINSUF_FEE_B",
+      "got": "terINSUF_FEE_B",
+      "pass": true
+    },
+    {
+      "case": "check_fee_balance_below_fee_closed_tec",
+      "expected": "tecINSUFF_FEE",
+      "got": "tecINSUFF_FEE",
+      "pass": true
+    },
+    {
+      "case": "check_fee_zero_balance_closed_ter",
+      "expected": "terINSUF_FEE_B",
+      "got": "terINSUF_FEE_B",
+      "pass": true
+    },
+    {
+      "case": "check_fee_balance_equals_fee",
+      "expected": "tesSUCCESS",
+      "got": "tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "base_fee_signers",
+      "expected": [
+        10,
+        20,
+        60
+      ],
+      "got": [
+        10,
+        20,
+        60
+      ],
+      "pass": true
+    },
+    {
+      "case": "owner_reserve_fee_is_increment",
+      "expected": [
+        2000000,
+        true
+      ],
+      "got": [
+        2000000,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "case": "invariant_failure_first_tec",
+      "expected": "tecINVARIANT_FAILED",
+      "got": "tecINVARIANT_FAILED",
+      "pass": true
+    },
+    {
+      "case": "invariant_failure_second_tef",
+      "expected": "tefINVARIANT_FAILED",
+      "got": "tefINVARIANT_FAILED",
+      "pass": true
+    },
+    {
+      "case": "invariant_exception_escalates",
+      "expected": [
+        "tecINVARIANT_FAILED",
+        "tefINVARIANT_FAILED"
+      ],
+      "got": [
+        "tecINVARIANT_FAILED",
+        "tefINVARIANT_FAILED"
+      ],
+      "pass": true
+    },
+    {
+      "case": "invariant_pass_keeps_result",
+      "expected": [
+        "tesSUCCESS",
+        "tecCLAIM"
+      ],
+      "got": [
+        "tesSUCCESS",
+        "tecCLAIM"
+      ],
+      "pass": true
+    },
+    {
+      "case": "consequence_tes_applied",
+      "expected": [
+        "tesSUCCESS",
+        true,
+        false
+      ],
+      "got": [
+        "tesSUCCESS",
+        true,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "case": "consequence_tec_retry_not_applied",
+      "expected": [
+        "tecCLAIM",
+        false,
+        false
+      ],
+      "got": [
+        "tecCLAIM",
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "case": "consequence_tec_hard_fee_only_reset",
+      "expected": [
+        "tecCLAIM",
+        true,
+        true
+      ],
+      "got": [
+        "tecCLAIM",
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "case": "consequence_tec_fail_hard_discards",
+      "expected": [
+        "tecCLAIM",
+        false,
+        false
+      ],
+      "got": [
+        "tecCLAIM",
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "case": "consequence_special_tec_resets_even_retry",
+      "expected": [
+        "tecEXPIRED",
+        true,
+        true
+      ],
+      "got": [
+        "tecEXPIRED",
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "case": "consequence_oversize_boundary",
+      "expected": [
+        [
+          "tesSUCCESS",
+          true,
+          false
+        ],
+        [
+          "tecOVERSIZE",
+          true,
+          true
+        ]
+      ],
+      "got": [
+        [
+          "tesSUCCESS",
+          true,
+          false
+        ],
+        [
+          "tecOVERSIZE",
+          true,
+          true
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "consequence_invariant_fail_then_fee_claim",
+      "expected": [
+        "tecINVARIANT_FAILED",
+        true,
+        true
+      ],
+      "got": [
+        "tecINVARIANT_FAILED",
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "case": "consequence_invariant_double_fail_tef_not_applied",
+      "expected": [
+        "tefINVARIANT_FAILED",
+        false,
+        true
+      ],
+      "got": [
+        "tefINVARIANT_FAILED",
+        false,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "case": "reset_fee_capped_at_balance",
+      "expected": [
+        [
+          "tesSUCCESS",
+          50
+        ],
+        [
+          "tesSUCCESS",
+          10
+        ],
+        [
+          "tefINTERNAL",
+          0
+        ]
+      ],
+      "got": [
+        [
+          "tesSUCCESS",
+          50
+        ],
+        [
+          "tesSUCCESS",
+          10
+        ],
+        [
+          "tefINTERNAL",
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "apply_transaction_mapping",
+      "expected": [
+        "Success",
+        "Fail",
+        "Fail",
+        "Fail",
+        "Retry",
+        "Fail"
+      ],
+      "got": [
+        "Success",
+        "Fail",
+        "Fail",
+        "Fail",
+        "Retry",
+        "Fail"
+      ],
+      "pass": true
+    },
+    {
+      "case": "constants_canonical_sha256_full",
+      "expected": "60d776686ce3e04ed110f81428469ffe6be082ac5a5c50ec5e9abafa4f7731a0",
+      "got": "60d776686ce3e04ed110f81428469ffe6be082ac5a5c50ec5e9abafa4f7731a0",
+      "pass": true
+    }
+  ],
+  "constants_canonical_sha256": "60d776686ce3e04ed110f81428469ffe6be082ac5a5c50ec5e9abafa4f7731a0",
+  "overall_pass": true,
+  "pinned_commit": "0085a1ff885d6a446369cf73a4430f75af22be55"
+}HARNESS PASS: all 47 cases passed
+
+exit:0
+$ bash scripts/verify-upstream-pin.sh
++ git init /tmp/tmp.PjAS82q42V && cd /tmp/tmp.PjAS82q42V
++ git remote add origin https://github.com/postfiatorg/postfiatd.git
++ git fetch --depth 1 origin 0085a1ff885d6a446369cf73a4430f75af22be55
++ git checkout FETCH_HEAD
++ git rev-parse HEAD
+0085a1ff885d6a446369cf73a4430f75af22be55
+PIN VERIFIED: HEAD == 0085a1ff885d6a446369cf73a4430f75af22be55
++ grep -n tecINVARIANT_FAILED include/xrpl/protocol/TER.h
+313:    tecINVARIANT_FAILED = 147,
++ grep -n 'using InvariantChecks' src/xrpld/app/tx/detail/InvariantCheck.h
+930:using InvariantChecks = std::tuple<
++ grep -n TransactionFeeCheck::finalize src/xrpld/app/tx/detail/InvariantCheck.cpp
+137:TransactionFeeCheck::finalize(
++ grep -n XRPNotCreated::finalize src/xrpld/app/tx/detail/InvariantCheck.cpp
+232:XRPNotCreated::finalize(
++ grep -n failInvariantCheck src/xrpld/app/tx/detail/ApplyContext.cpp
+83:ApplyContext::failInvariantCheck(TER const result)
+134:            return failInvariantCheck(result);
+144:        return failInvariantCheck(result);
++ grep -n Transactor::checkFee src/xrpld/app/tx/detail/Transactor.cpp
+380:Transactor::checkFee(PreclaimContext const& ctx, XRPAmount baseFee)
++ grep -n accountReserve include/xrpl/protocol/Fees.h
+49:    accountReserve(std::size_t ownerCount) const
++ grep -n isTecClaimHardFail src/xrpld/app/tx/applySteps.h
+48:isTecClaimHardFail(TER ter, ApplyFlags flags)
+238:        , likelyToClaimFee(ter == tesSUCCESS || isTecClaimHardFail(ter, flags))
++ grep -n oversizeMetaDataCap include/xrpl/protocol/Protocol.h
+54:std::size_t constexpr oversizeMetaDataCap = 5200;
++ grep -n applyTransaction src/xrpld/app/tx/detail/apply.cpp
+248:applyTransaction(
+UPSTREAM PIN CHECK PASS
+exit:0
+$ sha256sum -c MANIFEST.sha256
+REPORT.md: OK
+INDEX.md: OK
+harness/model.py: OK
+scripts/verify-upstream-pin.sh: OK
+logs/harness.json: OK
+logs/harness.log: OK
+exit:0
+$ tamper detection: printf X >> REPORT.md (copy) && sha256sum -c MANIFEST.sha256
+REPORT.md: FAILED
+INDEX.md: OK
+harness/model.py: OK
+scripts/verify-upstream-pin.sh: OK
+logs/harness.json: OK
+logs/harness.log: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+exit:1 (nonzero expected: tamper detected)
+CLEAN CLONE PASS (local staged copy; CI repeats from public repo at exact commit)
+--- manifest regenerated after transcript to cover it; CI verifies final manifest from public clean clone ---
